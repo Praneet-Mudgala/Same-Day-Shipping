@@ -70,6 +70,7 @@ length = 30.0
 initial_offset = 1.0
 
 [node name="PackageBed" type="Area2D" parent="." unique_id=1232044914]
+collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PackageBed" unique_id=1884366260]
 position = Vector2(-34, -16)

@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bvcto3yvaoqqo"]
 
+[ext_resource type="Script" uid="uid://backuau78aahx" path="res://scripts/package_2.gd" id="1_3dloc"]
 [ext_resource type="Texture2D" uid="uid://cpg4dn7wqinuk" path="res://assets/package2.png" id="1_h2721"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3dloc"]
@@ -9,6 +10,7 @@ size = Vector2(18, 8)
 mass = 0.6
 linear_damp = 1.5
 angular_damp = 3.0
+script = ExtResource("1_3dloc")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=156191887]
 texture = ExtResource("1_h2721")
