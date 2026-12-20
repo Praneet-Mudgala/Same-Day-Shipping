@@ -1,37 +1,67 @@
 [gd_scene format=3 uid="uid://ckt75vqwxse5j"]
 
+[ext_resource type="Script" uid="uid://sw01cl6uqdmn" path="res://scripts/truck.gd" id="1_2lgic"]
 [ext_resource type="Texture2D" uid="uid://d0c7cfp37rjdp" path="res://assets/car.png" id="1_8ivgs"]
+[ext_resource type="Texture2D" uid="uid://dd8wphlsypmet" path="res://assets/wheel.png" id="2_w5yki"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tubq2"]
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2lgic"]
+friction = 1.5
+bounce = 0.1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lbhrr"]
+radius = 9.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_hldv3"]
+friction = 1.5
+bounce = 0.1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2lgic"]
+radius = 9.0
 
 [node name="Truck" type="RigidBody2D" unique_id=64068943]
+script = ExtResource("1_2lgic")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1495396094]
+[node name="TruckSprite" type="Sprite2D" parent="." unique_id=1495396094]
 texture = ExtResource("1_8ivgs")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=251081620]
-shape = SubResource("RectangleShape2D_tubq2")
+[node name="TruckCollision" type="CollisionPolygon2D" parent="." unique_id=224094589]
+position = Vector2(7, 14)
+polygon = PackedVector2Array(-66, -7, -65, -11, -64, -12, -14, -12, -14, -34, -8, -37, 18, -37, 24, -34, 28, -27, 29, -14, 30, -12, 36, 5, 33, 0, 27, -5, 19, -5, 13, 0, 10, 5, -25, 5, -28, 0, -34, -5, -42, -5, -48, 0, -51, 5, -66, 6)
 
 [node name="FrontWheel" type="RigidBody2D" parent="." unique_id=1141186875]
+position = Vector2(30, 24)
+physics_material_override = SubResource("PhysicsMaterial_2lgic")
+linear_damp = 0.2
+angular_damp = 0.5
 
 [node name="Sprite2D" type="Sprite2D" parent="FrontWheel" unique_id=416712022]
+texture = ExtResource("2_w5yki")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="FrontWheel" unique_id=1121064867]
-shape = SubResource("RectangleShape2D_tubq2")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FrontWheel" unique_id=1434198415]
+shape = SubResource("CircleShape2D_lbhrr")
 
-[node name="BackWheel" type="RigidBody2D" parent="." unique_id=357598459]
+[node name="BackWheel" type="RigidBody2D" parent="." unique_id=1720058223]
+position = Vector2(-31, 24)
+physics_material_override = SubResource("PhysicsMaterial_hldv3")
 
-[node name="Sprite2D" type="Sprite2D" parent="BackWheel" unique_id=1642330958]
+[node name="Sprite2D" type="Sprite2D" parent="BackWheel" unique_id=48688749]
+texture = ExtResource("2_w5yki")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BackWheel" unique_id=1095905561]
-shape = SubResource("RectangleShape2D_tubq2")
-
-[node name="FrontSuspension" type="DampedSpringJoint2D" parent="." unique_id=41695580]
-node_a = NodePath("..")
-node_b = NodePath("../FrontWheel")
-
-[node name="BackSuspension" type="DampedSpringJoint2D" parent="." unique_id=2102631495]
-node_a = NodePath("..")
-node_b = NodePath("../BackWheel")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BackWheel" unique_id=1355356000]
+shape = SubResource("CircleShape2D_2lgic")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=495505479]
+
+[node name="FrontSuspension" type="GrooveJoint2D" parent="." unique_id=166234960]
+position = Vector2(30, 22)
+node_a = NodePath("..")
+node_b = NodePath("../FrontWheel")
+length = 30.0
+initial_offset = 1.0
+
+[node name="BackSuspension" type="GrooveJoint2D" parent="." unique_id=1366282758]
+position = Vector2(-31, 22)
+node_a = NodePath("..")
+node_b = NodePath("../BackWheel")
+length = 30.0
+initial_offset = 1.0

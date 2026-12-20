@@ -32,13 +32,12 @@ func _process (_delta):
 
 
 func get_road_height(x: float) -> float:
-	var y = road_height
+	var noise_value = terrain_noise.get_noise_1d(x)
 	
-	if x > 300:
-		var noise_value = terrain_noise.get_noise_1d(x)
-		y += noise_value * 50.0
+	var blend = clamp((x - 300.0) / 700.0, 0.0, 1.0)
+	blend = blend * blend * (3.0 - 2.0 * blend)
 	
-	return y
+	return road_height + noise_value * 30.0 * blend
 
 
 func update_chunks():
@@ -79,8 +78,6 @@ func generate_chunk(chunk_index: int):
 	generated_sections.add_child(chunk)
 	
 	chunk.global_position = Vector2(start_x, 0)
-	
-	print("Created ", chunk.name, " at X: ", chunk.global_position.x)
 	
 	var points = PackedVector2Array()
 	
