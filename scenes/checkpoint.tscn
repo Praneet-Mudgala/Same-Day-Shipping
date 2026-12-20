@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bsdcdtntvdwn5"]
+
+[ext_resource type="Texture2D" uid="uid://d2q3lodpiyak4" path="res://assets/house.png" id="1_yyywg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ywqth"]
+size = Vector2(101, 81)
+
+[node name="Checkpoint" type="Node2D" unique_id=347952251]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1090033744]
+texture = ExtResource("1_yyywg")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=316691603]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1040797045]
+shape = SubResource("RectangleShape2D_ywqth")

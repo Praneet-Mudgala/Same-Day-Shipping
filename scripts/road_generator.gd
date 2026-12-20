@@ -1,13 +1,16 @@
 extends Node2D
 
+@onready var generated_sections = get_parent().get_node("GeneratedSections")
+
 @export var chunk_width: float = 500.0
 @export var generate_ahead: float = 3000.0
 @export var remove_behind: float = 1000.0
 @export var road_height: float = 260.0
 @export var point_spacing: float = 10.0
+@export var checkpoint_scene: PackedScene
+@export var checkpoint_interval: float = 2500.0
 
-@onready var generated_sections = get_parent().get_node("GeneratedSections")
-
+var next_checkpoint_x: float = 1500.0
 var generated_chunks: Dictionary = {}
 var terrain_noise = FastNoiseLite.new()
 var truck: Node2D
@@ -32,12 +35,16 @@ func _process (_delta):
 
 
 func get_road_height(x: float) -> float:
-	var noise_value = terrain_noise.get_noise_1d(x)
+	var difficulty = clamp(x / 20000.0, 0.0, 1.0)
 	
-	var blend = clamp((x - 300.0) / 700.0, 0.0, 1.0)
-	blend = blend * blend * (3.0 - 2.0 * blend)
+	difficulty = difficulty * difficulty * (3.0 - 2.0 * difficulty)
 	
-	return road_height + noise_value * 30.0 * blend
+	var amplitude = lerp(30.0, 75.0, difficulty)
+	var frequency_multiplier = lerp(1.0, 1.7, difficulty)
+	
+	var noise_value = terrain_noise.get_noise_1d(x * frequency_multiplier)
+	
+	return road_height + noise_value * amplitude
 
 
 func update_chunks():
@@ -57,6 +64,10 @@ func update_chunks():
 	for chunk_index in range(first_chunk, last_chunk + 1):
 		if not generated_chunks.has(chunk_index):
 			generate_chunk(chunk_index)
+	
+	while next_checkpoint_x <= truck_x + generate_ahead:
+		spawn_checkpoints(next_checkpoint_x)
+		next_checkpoint_x += checkpoint_interval
 	
 	var old_chunks = []
 	
@@ -118,3 +129,15 @@ func generate_chunk(chunk_index: int):
 	chunk.add_child(body)
 	
 	generated_chunks[chunk_index] = chunk
+
+
+func spawn_checkpoints(x: float):
+	if checkpoint_scene == null:
+		return
+	
+	var checkpoint = checkpoint_scene.instantiate()
+	get_parent().add_child.call_deferred(checkpoint)
+	
+	var ground_y = get_road_height(x)
+	
+	checkpoint.global_position = Vector2(x, ground_y - 32.0)

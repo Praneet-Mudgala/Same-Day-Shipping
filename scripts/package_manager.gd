@@ -12,7 +12,7 @@ func _ready():
 	package_bed.body_exited.connect(_on_package_exited)
 	package_bed.body_entered.connect(_on_package_entered)
 	
-	spawn_packages()
+	spawn_packages(6)
 
 
 func _process(delta):
@@ -44,7 +44,7 @@ func _process(delta):
 			print("Package ", package.name, " was lost! Remaining: ", active_packages.size())
 
 
-func spawn_packages():
+func spawn_packages(amount: int = -1):
 	if package_bed == null:
 		push_error("PackageBed has not been assigned.")
 		return
@@ -59,12 +59,15 @@ func spawn_packages():
 		push_error("PackageBed needs a rectangle shape.")
 		return
 	
+	if amount == -1:
+		amount = max_packages
+	
 	var size = shape.size
 	
 	var spacing_x = min(20.0, size.x / 4.0)
 	var spacing_y = min(13.0, size.y / 3.0)
 	
-	for i in range(max_packages):
+	for i in range(amount):
 		var package_scene = package_scenes.pick_random()
 		var package = package_scene.instantiate() as RigidBody2D
 		
@@ -84,6 +87,16 @@ func spawn_packages():
 		
 		package.global_position = collision.to_global(local_offset)
 		package.global_rotation = package_bed.global_rotation
+
+
+func replenish_packages():
+	var missing = max_packages - active_packages.size()
+	
+	if missing > 0:
+		spawn_packages(missing)
+	
+	print("Packages remaining: ", active_packages.size())
+	print("New packages collected: ", missing)
 
 
 func _on_package_exited(body: Node):

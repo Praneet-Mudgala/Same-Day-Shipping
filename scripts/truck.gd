@@ -2,6 +2,7 @@ extends RigidBody2D
 
 @onready var front_wheel: RigidBody2D = $FrontWheel
 @onready var back_wheel: RigidBody2D = $BackWheel
+@onready var package_manager = get_node_or_null("../PackageManager")
 
 @export var engine_force: float = 2000.0
 @export var max_speed: float = 300.0
@@ -34,6 +35,16 @@ func _physics_process(delta: float) -> void:
 	back_wheel.angular_velocity = wheel_speed
 	
 	if Input.is_action_just_pressed("jump") and jump_cooldown <= 0.0:
+		var package_count = 0
+		var max_package_count = 6
+		
+		if package_manager != null:
+			package_count = package_manager.active_packages.size()
+			max_package_count = package_manager.max_packages
+		
+		var load_ratio = float(package_count) / float (max_package_count)
+		var current_jump_tilt = jump_tilt * load_ratio
+		
 		apply_central_impulse(Vector2.UP * jump_strength)
-		apply_torque_impulse(jump_tilt)
+		apply_torque_impulse(current_jump_tilt)
 		jump_cooldown = 0.8
