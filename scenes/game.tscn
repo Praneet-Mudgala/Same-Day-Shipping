@@ -12,5 +12,6 @@
 [node name="Road" parent="." unique_id=852136724 instance=ExtResource("2_iywne")]
 
 [node name="Truck" parent="." unique_id=64068943 instance=ExtResource("3_p57ef")]
+position = Vector2(251, 23)
 
 [node name="UI" parent="." unique_id=615628966 instance=ExtResource("4_u5sy4")]

@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://ckt75vqwxse5j"]
 
+[ext_resource type="Texture2D" uid="uid://d0c7cfp37rjdp" path="res://assets/car.png" id="1_8ivgs"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tubq2"]
 
 [node name="Truck" type="RigidBody2D" unique_id=64068943]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1495396094]
+texture = ExtResource("1_8ivgs")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=251081620]
 shape = SubResource("RectangleShape2D_tubq2")
@@ -30,3 +33,5 @@ node_b = NodePath("../FrontWheel")
 [node name="BackSuspension" type="DampedSpringJoint2D" parent="." unique_id=2102631495]
 node_a = NodePath("..")
 node_b = NodePath("../BackWheel")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=495505479]
