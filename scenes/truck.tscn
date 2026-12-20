@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://ckt75vqwxse5j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tubq2"]
+
+[node name="Truck" type="RigidBody2D" unique_id=64068943]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1495396094]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=251081620]
+shape = SubResource("RectangleShape2D_tubq2")
+
+[node name="FrontWheel" type="RigidBody2D" parent="." unique_id=1141186875]
+
+[node name="Sprite2D" type="Sprite2D" parent="FrontWheel" unique_id=416712022]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FrontWheel" unique_id=1121064867]
+shape = SubResource("RectangleShape2D_tubq2")
+
+[node name="BackWheel" type="RigidBody2D" parent="." unique_id=357598459]
+
+[node name="Sprite2D" type="Sprite2D" parent="BackWheel" unique_id=1642330958]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BackWheel" unique_id=1095905561]
+shape = SubResource("RectangleShape2D_tubq2")
+
+[node name="FrontSuspension" type="DampedSpringJoint2D" parent="." unique_id=41695580]
+node_a = NodePath("..")
+node_b = NodePath("../FrontWheel")
+
+[node name="BackSuspension" type="DampedSpringJoint2D" parent="." unique_id=2102631495]
+node_a = NodePath("..")
+node_b = NodePath("../BackWheel")

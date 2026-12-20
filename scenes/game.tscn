@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ccbj1wcmgaawc"]
+
+[ext_resource type="PackedScene" uid="uid://dw4442q3xsv4c" path="res://scenes/background.tscn" id="1_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://c2t6qfe0xaedv" path="res://scenes/road.tscn" id="2_iywne"]
+[ext_resource type="PackedScene" uid="uid://ckt75vqwxse5j" path="res://scenes/truck.tscn" id="3_p57ef"]
+[ext_resource type="PackedScene" uid="uid://ca8uc3el8dj38" path="res://scenes/ui.tscn" id="4_u5sy4"]
+
+[node name="Game" type="Node2D" unique_id=714317578]
+
+[node name="Background" parent="." unique_id=79987067 instance=ExtResource("1_lbhrr")]
+
+[node name="Road" parent="." unique_id=852136724 instance=ExtResource("2_iywne")]
+
+[node name="Truck" parent="." unique_id=64068943 instance=ExtResource("3_p57ef")]
+
+[node name="UI" parent="." unique_id=615628966 instance=ExtResource("4_u5sy4")]

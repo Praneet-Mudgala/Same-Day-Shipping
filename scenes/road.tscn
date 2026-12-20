@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c2t6qfe0xaedv"]
+
+[ext_resource type="Script" uid="uid://c3hdpw107qfdi" path="res://scripts/road_generator.gd" id="1_mv8x7"]
+
+[node name="Road" type="Node2D" unique_id=852136724]
+
+[node name="RoadGenerator" type="Node2D" parent="." unique_id=534188775]
+script = ExtResource("1_mv8x7")
+
+[node name="GeneratedSections" type="Node2D" parent="." unique_id=777506627]

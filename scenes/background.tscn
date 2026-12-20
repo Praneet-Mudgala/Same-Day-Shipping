@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dw4442q3xsv4c"]
+
+[node name="Background" type="Node2D" unique_id=79987067]
+
+[node name="Background" type="Parallax2D" parent="." unique_id=2125860197]
+
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=348975198]
+
+[node name="BackCloudLayer" type="Parallax2D" parent="." unique_id=1097276669]
+
+[node name="Sprite2D" type="Sprite2D" parent="BackCloudLayer" unique_id=986161559]
+
+[node name="FrontCloudLayer" type="Parallax2D" parent="." unique_id=701116051]
+
+[node name="Sprite2D" type="Sprite2D" parent="FrontCloudLayer" unique_id=616765023]
