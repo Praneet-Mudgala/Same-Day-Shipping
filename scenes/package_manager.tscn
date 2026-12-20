@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://6etjvbadqw4k"]
+
+[ext_resource type="Script" uid="uid://72p6jmvcj5cq" path="res://scripts/package_manager.gd" id="1_jva4t"]
+
+[node name="PackageManager" type="Node" unique_id=1430421517]
+script = ExtResource("1_jva4t")

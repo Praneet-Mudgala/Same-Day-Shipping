@@ -18,6 +18,9 @@ bounce = 0.1
 [sub_resource type="CircleShape2D" id="CircleShape2D_2lgic"]
 radius = 9.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2lgic"]
+size = Vector2(56, 46)
+
 [node name="Truck" type="RigidBody2D" unique_id=64068943]
 script = ExtResource("1_2lgic")
 
@@ -26,7 +29,7 @@ texture = ExtResource("1_8ivgs")
 
 [node name="TruckCollision" type="CollisionPolygon2D" parent="." unique_id=224094589]
 position = Vector2(7, 14)
-polygon = PackedVector2Array(-66, -7, -65, -11, -64, -12, -14, -12, -14, -34, -8, -37, 18, -37, 24, -34, 28, -27, 29, -14, 30, -12, 36, 5, 33, 0, 27, -5, 19, -5, 13, 0, 10, 5, -25, 5, -28, 0, -34, -5, -42, -5, -48, 0, -51, 5, -66, 6)
+polygon = PackedVector2Array(-66, -7, -65, -11, -65, -19, -64, -18, -64, -12, -14, -12, -14, -34, -8, -37, 18, -37, 24, -34, 28, -27, 29, -14, 30, -12, 36, 5, 33, 0, 27, -5, 19, -5, 13, 0, 10, 5, -25, 5, -28, 0, -34, -5, -42, -5, -48, 0, -51, 5, -66, 6)
 
 [node name="FrontWheel" type="RigidBody2D" parent="." unique_id=1141186875]
 position = Vector2(30, 24)
@@ -65,3 +68,9 @@ node_a = NodePath("..")
 node_b = NodePath("../BackWheel")
 length = 30.0
 initial_offset = 1.0
+
+[node name="PackageBed" type="Area2D" parent="." unique_id=1232044914]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PackageBed" unique_id=1884366260]
+position = Vector2(-34, -16)
+shape = SubResource("RectangleShape2D_2lgic")
