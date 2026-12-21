@@ -58,8 +58,8 @@ func get_natural_road_height(x: float) -> float:
 	var difficulty = clamp(x / 20000.0, 0.0, 1.0)
 	difficulty = difficulty * difficulty * (3.0 - 2.0 * difficulty)
 	
-	var amplitude = lerp(20.0, 40.0, difficulty)
-	var frequency_multiplier = lerp(0.8, 1.1, difficulty)
+	var amplitude = lerp(15.0, 35.0, difficulty)
+	var frequency_multiplier = lerp(0.6, 0.9, difficulty)
 	
 	var noise_value = terrain_noise.get_noise_1d(x * frequency_multiplier)
 	
