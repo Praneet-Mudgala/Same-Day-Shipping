@@ -21,6 +21,9 @@ radius = 9.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2lgic"]
 size = Vector2(56, 46)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hldv3"]
+size = Vector2(170, 75)
+
 [node name="Truck" type="RigidBody2D" unique_id=64068943]
 script = ExtResource("1_2lgic")
 
@@ -75,3 +78,13 @@ collision_layer = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PackageBed" unique_id=1884366260]
 position = Vector2(-34, -16)
 shape = SubResource("RectangleShape2D_2lgic")
+
+[node name="CheckpointDetector" type="Area2D" parent="." unique_id=2065843445]
+visibility_layer = 5
+collision_layer = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CheckpointDetector" unique_id=889470458]
+visibility_layer = 513
+shape = SubResource("RectangleShape2D_hldv3")
+
+[connection signal="area_entered" from="CheckpointDetector" to="." method="_on_checkpoint_detector_area_entered"]

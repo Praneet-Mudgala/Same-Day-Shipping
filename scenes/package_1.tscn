@@ -7,7 +7,7 @@
 size = Vector2(16, 11)
 
 [node name="Package1" type="RigidBody2D" unique_id=1818201633]
-mass = 0.7
+mass = 0.6
 linear_damp = 1.5
 angular_damp = 3.0
 script = ExtResource("1_by3ls")

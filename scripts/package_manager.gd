@@ -1,11 +1,20 @@
 extends Node
 
+signal packages_settled
+
 @export var package_bed: Area2D
 @export var package_scenes: Array[PackedScene] = []
 @export var max_packages: int = 6
+@export var settle_speed := 12.0
+@export var settle_duration := 0.75
 
 var active_packages: Array[RigidBody2D] = []
 var pending_packages: Dictionary = {}
+var total_rating: int = 0
+var deliveries_completed: int = 0
+var average_rating: float = 0.0
+var waiting_for_packages := false
+var settle_timer := 0.0
 
 
 func _ready():
@@ -42,6 +51,10 @@ func _process(delta):
 			package.queue_free()
 			
 			print("Package ", package.name, " was lost! Remaining: ", active_packages.size())
+	
+	if not waiting_for_packages:
+		return
+	
 
 
 func spawn_packages(amount: int = -1):
@@ -62,10 +75,8 @@ func spawn_packages(amount: int = -1):
 	if amount == -1:
 		amount = max_packages
 	
-	var size = shape.size
-	
-	var spacing_x = min(20.0, size.x / 4.0)
-	var spacing_y = min(13.0, size.y / 3.0)
+	var spacing_x = min(20.0, shape.size.x / 4.0)
+	var spacing_y = min(13.0, shape.size.y / 3.0)
 	
 	for i in range(amount):
 		var package_scene = package_scenes.pick_random()
@@ -85,8 +96,27 @@ func spawn_packages(amount: int = -1):
 			(row - 0.5) * spacing_y
 		)
 		
-		package.global_position = collision.to_global(local_offset)
-		package.global_rotation = package_bed.global_rotation
+		package.freeze = true
+		
+		_add_spawned_package.call_deferred(
+			package,
+			collision,
+			local_offset
+		)
+
+
+func _add_spawned_package(package: RigidBody2D, collision: CollisionShape2D, offset: Vector2):
+	if package.get_parent() == null:
+		get_tree().current_scene.add_child(package)
+	
+	package.global_position = collision.to_global(offset)
+	@warning_ignore("standalone_expression")
+	package.global_rotation - package_bed.global_rotation
+	
+	if not active_packages.has(package):
+		active_packages.append(package)
+	
+	package.freeze = false
 
 
 func replenish_packages():
@@ -97,6 +127,17 @@ func replenish_packages():
 	
 	print("Packages remaining: ", active_packages.size())
 	print("New packages collected: ", missing)
+
+
+func release_packages():
+	await get_tree().create_timer(1.0).timeout
+	
+	for package in active_packages:
+		if is_instance_valid(package):
+			package.freeze = false
+	
+	waiting_for_packages = false
+	packages_settled.emit()
 
 
 func _on_package_exited(body: Node):
@@ -121,9 +162,10 @@ func _on_package_exited(body: Node):
 func _on_package_entered(body: Node):
 	if not body is Package:
 		return
-	if not body is RigidBody2D:
-		return
-	if active_packages.has(body):
+	
+	var package := body as Package
+	
+	if active_packages.has(package):
 		return
 	
 	if pending_packages.has(body):
@@ -135,3 +177,24 @@ func _on_package_entered(body: Node):
 	active_packages.append(body)
 	
 	print("Active packages: ", active_packages.size())
+
+
+func complete_delivery():
+	var remaining = active_packages.size()
+	
+	var stars = floori(float(remaining) / float(max_packages) * 5.0)
+	
+	total_rating += stars
+	deliveries_completed += 1
+	
+	average_rating = float(total_rating) / float(deliveries_completed)
+	
+	print("Delivery completed!")
+	print("Packages delivered: ", remaining)
+	print("Stars earned: ", stars)
+	print("Average rating: ", average_rating)
+	
+	replenish_packages()
+	
+	waiting_for_packages = true
+	release_packages()

@@ -1,6 +1,7 @@
 extends Node2D
 
 @onready var generated_sections = get_parent().get_node("GeneratedSections")
+@onready var package_manager = get_node_or_null("../../PackageManager")
 
 @export var chunk_width: float = 500.0
 @export var generate_ahead: float = 3000.0
@@ -36,15 +37,30 @@ func _process (_delta):
 
 func get_road_height(x: float) -> float:
 	var difficulty = clamp(x / 20000.0, 0.0, 1.0)
-	
 	difficulty = difficulty * difficulty * (3.0 - 2.0 * difficulty)
 	
 	var amplitude = lerp(30.0, 75.0, difficulty)
 	var frequency_multiplier = lerp(1.0, 1.7, difficulty)
 	
 	var noise_value = terrain_noise.get_noise_1d(x * frequency_multiplier)
+	var terrain_y = road_height + noise_value * amplitude
 	
-	return road_height + noise_value * amplitude
+	var start_flat = 1.0 - smooth_blend(400.0, 1000.0, x)
+	
+	var checkpoint_index = max(0, int(round(x - 1500.0) / checkpoint_interval))
+	var checkpoint_x = 1500.0 + checkpoint_index * checkpoint_interval
+	
+	var distance = abs(x - checkpoint_x)
+	var checkpoint_flat = 1.0 - smooth_blend(250.0, 450.0, distance)
+	
+	var flat_amount = max(start_flat, checkpoint_flat)
+	
+	return lerp(terrain_y, road_height, flat_amount)
+
+
+func smooth_blend(start: float, finish: float, value: float) -> float:
+	var t = clamp((value - start) / (finish - start), 0.0, 1.0)
+	return t * t * (3.0 - 2.0 * t)
 
 
 func update_chunks():
@@ -136,8 +152,18 @@ func spawn_checkpoints(x: float):
 		return
 	
 	var checkpoint = checkpoint_scene.instantiate()
+	
 	get_parent().add_child.call_deferred(checkpoint)
 	
 	var ground_y = get_road_height(x)
 	
-	checkpoint.global_position = Vector2(x, ground_y - 32.0)
+	checkpoint.global_position = Vector2(x + 250.0, ground_y - 32.0)
+	
+	checkpoint.add_to_group("checkpoints")
+	
+	checkpoint.checkpoint_reached.connect(_on_checkpoint_reached)
+
+
+func _on_checkpoint_reached():
+	if package_manager != null:
+		package_manager.complete_delivery()
