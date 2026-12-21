@@ -2,6 +2,8 @@ extends Node
 
 signal packages_settled
 
+@onready var ui = get_tree().current_scene.get_node("UI")
+
 @export var package_bed: Area2D
 @export var package_scenes: Array[PackedScene] = []
 @export var max_packages: int = 6
@@ -51,6 +53,7 @@ func _process(delta):
 			package.queue_free()
 			
 			print("Package ", package.name, " was lost! Remaining: ", active_packages.size())
+			ui.update_status("The package was lost!", 2)
 	
 	if not waiting_for_packages:
 		return
@@ -157,6 +160,7 @@ func _on_package_exited(body: Node):
 	}
 	
 	print("Package ", body.name, "is pending.")
+	ui.update_status("A package was dropped! If you can, retrieve it in 3 seconds!", 2)
 
 
 func _on_package_entered(body: Node):

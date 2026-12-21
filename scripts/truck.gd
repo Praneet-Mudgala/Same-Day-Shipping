@@ -3,6 +3,7 @@ extends RigidBody2D
 @onready var front_wheel: RigidBody2D = $FrontWheel
 @onready var back_wheel: RigidBody2D = $BackWheel
 @onready var package_manager = get_node_or_null("../PackageManager")
+@onready var ui = get_tree().current_scene.get_node("UI")
 
 @export var engine_force: float = 2000.0
 @export var max_speed: float = 300.0
@@ -66,6 +67,7 @@ func _on_checkpoint_detector_area_entered(area: Area2D):
 		return
 	
 	print("Reached a checkpoint!")
+	ui.update_status("You reached a checkpoint! Hold still while we restock your packages and update your rating...", 2.5)
 	
 	if package_manager != null:
 		movement_locked = true
@@ -87,3 +89,4 @@ func _on_checkpoint_detector_area_entered(area: Area2D):
 func _on_packages_settled():
 	movement_locked = false
 	print("Packages secure!")
+	ui.update_status("You're ready to move on!", 2)

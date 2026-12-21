@@ -22,7 +22,7 @@ radius = 9.0
 size = Vector2(56, 46)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hldv3"]
-size = Vector2(170, 75)
+size = Vector2(118, 75)
 
 [node name="Truck" type="RigidBody2D" unique_id=64068943]
 script = ExtResource("1_2lgic")
