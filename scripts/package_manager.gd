@@ -181,12 +181,10 @@ func _on_package_entered(body: Node):
 
 func complete_delivery():
 	var remaining = active_packages.size()
-	
 	var stars = floori(float(remaining) / float(max_packages) * 5.0)
 	
 	total_rating += stars
 	deliveries_completed += 1
-	
 	average_rating = float(total_rating) / float(deliveries_completed)
 	
 	print("Delivery completed!")
@@ -194,7 +192,20 @@ func complete_delivery():
 	print("Stars earned: ", stars)
 	print("Average rating: ", average_rating)
 	
-	replenish_packages()
+	for package in pending_packages.keys():
+		if is_instance_valid(package):
+			package.queue_free()
+	
+	for package in get_tree().current_scene.get_children():
+		if package is Package:
+			package.queue_free()
+	
+	active_packages.clear()
+	pending_packages.clear()
+	
+	await get_tree().process_frame
+	
+	spawn_packages(max_packages)
 	
 	waiting_for_packages = true
 	release_packages()

@@ -36,26 +36,34 @@ func _process (_delta):
 
 
 func get_road_height(x: float) -> float:
-	var difficulty = clamp(x / 20000.0, 0.0, 1.0)
-	difficulty = difficulty * difficulty * (3.0 - 2.0 * difficulty)
-	
-	var amplitude = lerp(30.0, 75.0, difficulty)
-	var frequency_multiplier = lerp(1.0, 1.7, difficulty)
-	
-	var noise_value = terrain_noise.get_noise_1d(x * frequency_multiplier)
-	var terrain_y = road_height + noise_value * amplitude
+	var terrain_y = get_natural_road_height(x)
 	
 	var start_flat = 1.0 - smooth_blend(400.0, 1000.0, x)
 	
-	var checkpoint_index = max(0, int(round(x - 1500.0) / checkpoint_interval))
+	var checkpoint_index = max(0, int(round((x - 1500.0) / checkpoint_interval)))
 	var checkpoint_x = 1500.0 + checkpoint_index * checkpoint_interval
-	
 	var distance = abs(x - checkpoint_x)
+	
 	var checkpoint_flat = 1.0 - smooth_blend(250.0, 450.0, distance)
 	
-	var flat_amount = max(start_flat, checkpoint_flat)
+	var checkpoint_height = get_natural_road_height(checkpoint_x)
 	
-	return lerp(terrain_y, road_height, flat_amount)
+	if checkpoint_flat > 0.0:
+		terrain_y = lerp(terrain_y, checkpoint_height, checkpoint_flat)
+	
+	return lerp(terrain_y, road_height, start_flat)
+
+
+func get_natural_road_height(x: float) -> float:
+	var difficulty = clamp(x / 20000.0, 0.0, 1.0)
+	difficulty = difficulty * difficulty * (3.0 - 2.0 * difficulty)
+	
+	var amplitude = lerp(20.0, 40.0, difficulty)
+	var frequency_multiplier = lerp(0.8, 1.1, difficulty)
+	
+	var noise_value = terrain_noise.get_noise_1d(x * frequency_multiplier)
+	
+	return road_height + noise_value * amplitude
 
 
 func smooth_blend(start: float, finish: float, value: float) -> float:
