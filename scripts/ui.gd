@@ -7,6 +7,9 @@ extends CanvasLayer
 @onready var rating_label = $HUD/RatingLabel
 @onready var status_label = $HUD/StatusLabel
 
+@onready var game_over_panel = $HUD/GameOverPanel
+@onready var restart_button = $HUD/GameOverPanel/RestartButton
+
 @onready var truck = get_parent().get_node("Truck")
 @onready var package_manager = get_parent().get_node("PackageManager")
 @onready var road_generator = get_parent().get_node("Road/RoadGenerator")
@@ -17,6 +20,8 @@ var starting_x := 0.0
 
 func _ready():
 	starting_x = truck.global_position.x
+	game_over_panel.visible = false
+	restart_button.pressed.connect(_on_restart_pressed)
 
 
 func _process(delta):
@@ -68,3 +73,11 @@ func update_rating(rating: float):
 func update_status(message: String, duration: float):
 	status_label.text = message
 	status_timer = duration
+
+
+func show_game_over():
+	game_over_panel.visible = true
+
+
+func _on_restart_pressed():
+	get_tree().reload_current_scene()

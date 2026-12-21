@@ -80,3 +80,79 @@ grow_vertical = 0
 theme_override_constants/outline_size = 5
 horizontal_alignment = 1
 autowrap_mode = 2
+
+[node name="GameOverPanel" type="Control" parent="HUD" unique_id=784777355]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="HUD/GameOverPanel" unique_id=1376857067]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.19937277, 0.19937277, 0.19937283, 0.49803922)
+
+[node name="GameOverLabel" type="Label" parent="HUD/GameOverPanel" unique_id=1701413753]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -122.5
+offset_top = -146.5
+offset_right = 122.5
+offset_bottom = -9.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 48
+text = "YOU LOST!
+"
+
+[node name="GameOverLabel2" type="Label" parent="HUD/GameOverPanel" unique_id=1071758246]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -162.5
+offset_top = -78.5
+offset_right = 162.5
+offset_bottom = 58.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 24
+text = "Your rating fell below 1 star!
+You're fired!"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="HUD/GameOverPanel" unique_id=1654675799]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -71.0
+offset_top = -1.5
+offset_right = 71.0
+offset_bottom = 51.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "RESTART
+"

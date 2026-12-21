@@ -1,1 +1,24 @@
 extends Node2D
+
+# README
+
+## Same Day Shipping
+### Made By Praneet Mudgala on Godot 4.8 for Hack Club Terra Week 9, following the theme "Far, far away..."
+#
+#This physics-based game is all about trying to travel as far as you can in your truck carrying your delivery packages to houses along the way.
+#Each customer wants 6 packages, but you forgot to bring a rope to tie down the cargo, and the road is really bumpy...
+#Try not to drop any of the packages, or your rating will go down! You have three seconds to recover a package, but that only helps if you
+#get the packages on your roof somehow... Once they're on the floor, they are gone, so drive carefully! Good luck, and don't let your rating fall below 1 star...
+#
+### Controls
+#W / D / Up-Arrow / Right-Arrow: Drive forwards
+#S / A / Down-Arrow / Left-Arrow: Drive Backwards
+#Space: Hop (if you get stuck)
+#
+### How to play
+#Go to this link and enjoy!: put link here
+#
+### Source Code
+#If you want to look at the source code or run the game locally:
+#1. Clone or download this repo
+#2. Go to Godot 4.8 and import the project.godot file

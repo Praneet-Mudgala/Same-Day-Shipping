@@ -2,6 +2,7 @@ extends Node
 
 signal packages_settled
 
+@onready var truck_scene = get_tree().current_scene.get_node("Truck")
 @onready var ui = get_tree().current_scene.get_node("UI")
 
 @export var package_bed: Area2D
@@ -22,6 +23,8 @@ var settle_timer := 0.0
 func _ready():
 	package_bed.body_exited.connect(_on_package_exited)
 	package_bed.body_entered.connect(_on_package_entered)
+	
+	truck_scene.movement_locked = false
 	
 	spawn_packages(6)
 
@@ -190,6 +193,15 @@ func complete_delivery():
 	total_rating += stars
 	deliveries_completed += 1
 	average_rating = float(total_rating) / float(deliveries_completed)
+	
+	if average_rating <= 1.0:
+		var truck = get_tree().current_scene.get_node("Truck")
+		truck.movement_locked = true
+		
+		var ui_scene = get_tree().current_scene.get_node("UI")
+		ui_scene.show_game_over()
+		
+		return
 	
 	print("Delivery completed!")
 	print("Packages delivered: ", remaining)
